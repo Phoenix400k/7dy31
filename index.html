@@ -4,19 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>عرض الحديث العاشر - تصميم خالد عادل</title>
+    <title>عرض الحديث العاشر اول ثنوي تصميم الطالب خالد عادل من المجموعه الثانيه</title>
     <meta name="description" content="عرض تقديمي تفاعلي لدرس الحديث العاشر - فضل حسن الخلق">
-    
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://khalid-adel.github.io/"> 
-    <meta property="og:title" content="عرض الحديث العاشر - تصميم الطالب خالد عادل">
-    <meta property="og:description" content="شرح وتفصيل لفضل حسن الخلق وترك المراء - المجموعة الثانية">
+    <meta property="og:title" content="عرض الحديث العاشر اول ثنوي تصميم الطالب خالد عادل من المجموعه الثانيه">
     <meta property="og:image" content="https://i.ibb.co/m5Whpz4F/6ed49b2a-f490-4115-9e54-90f9bf0bc31f.jpg">
-
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="عرض الحديث العاشر - تصميم الطالب خالد عادل">
-    <meta property="twitter:description" content="شرح وتفصيل لفضل حسن الخلق وترك المراء - المجموعة الثانية">
-    <meta property="twitter:image" content="https://i.ibb.co/m5Whpz4F/6ed49b2a-f490-4115-9e54-90f9bf0bc31f.jpg">
+    <meta property="og:type" content="website">
 
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
     <style>
@@ -126,9 +118,10 @@
         .sub-list li { font-size: 1.2rem; color: #ccc; }
         .sub-list li::before { content: "-"; color: var(--primary-gold); }
 
+        /* الأزرار مخفية افتراضياً وتظهر فقط في الجوال عبر الجافاسكربت */
         .controls {
             position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
-            display: flex; gap: 25px; z-index: 100;
+            display: none; gap: 25px; z-index: 100;
         }
 
         .nav-btn {
@@ -288,7 +281,7 @@
             </div>
         </div>
 
-        <div class="controls">
+        <div class="controls" id="mobileControls">
             <button class="nav-btn" onclick="prevSlide()">السابق</button>
             <button class="nav-btn" onclick="nextSlide()">التالي</button>
         </div>
@@ -297,10 +290,22 @@
     <script>
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
+        const mobileControls = document.getElementById('mobileControls');
+
+        // وظيفة لاكتشاف نوع الجهاز
+        function isMobile() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
         
         function startPresentation() {
             document.getElementById('overlay').style.display = 'none';
             document.getElementById('slider').style.display = 'block';
+            
+            // إذا كان الجهاز جوال، أظهر الأزرار
+            if (isMobile()) {
+                mobileControls.style.display = 'flex';
+            }
+
             document.documentElement.requestFullscreen().catch(e => console.log("Fullscreen denied"));
         }
 
@@ -323,6 +328,7 @@
             }
         }
 
+        // الأسهم تعمل دائماً للكمبيوتر
         document.addEventListener('keydown', (e) => {
             if (e.key === "ArrowLeft" || e.key === "ArrowDown") nextSlide();
             if (e.key === "ArrowRight" || e.key === "ArrowUp") prevSlide();
